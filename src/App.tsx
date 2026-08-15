@@ -8,6 +8,7 @@ import ProjectsPage from './components/ProjectsPage';
 import AboutPage from './components/AboutPage';
 import BlogPage from './components/BlogPage';
 import FeaturedProjects from './components/FeaturedProjects';
+import DeviceShowcase from './components/DeviceShowcase';
 import SplashScreen from './components/SplashScreen';
 import ContactModal from './components/ContactModal';
 import { Mail, ArrowUpRight, Github, Heart, MessageSquareDot, Phone } from 'lucide-react';
@@ -78,6 +79,7 @@ export default function App() {
                   onNavigateToProjects={() => setActiveTab('projets')}
                   onOpenContact={() => setIsContactOpen(true)}
                 />
+                <DeviceShowcase />
                 <FeaturedProjects
                   onNavigateToProjects={() => setActiveTab('projets')}
                 />
