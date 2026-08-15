@@ -30,7 +30,10 @@ export default function Navigation({ activeTab, setActiveTab, openContactModal }
   return (
     <>
       {/* Floating Header Wrapper */}
-      <header
+      <motion.header
+        initial={{ opacity: 0, y: -28, filter: 'blur(12px)' }}
+        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        transition={{ duration: .9, delay: .12, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-0 left-0 w-full z-40 px-4 md:px-8 transition-all duration-500 pt-4 md:pt-6 ${
           scrolled ? 'translate-y-0' : 'translate-y-0'
         }`}
@@ -38,7 +41,9 @@ export default function Navigation({ activeTab, setActiveTab, openContactModal }
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           
           {/* Logo / Brand Name representing Senior Developer */}
-          <button
+          <motion.button
+            whileHover={{ y: -2, scale: 1.015 }}
+            whileTap={{ scale: .97 }}
             onClick={() => {
               setActiveTab('accueil');
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -58,7 +63,7 @@ export default function Navigation({ activeTab, setActiveTab, openContactModal }
                 Software Engineer
               </span>
             </div>
-          </button>
+          </motion.button>
 
           {/* Desktop Floating Navigation - Pill shaped of premium glass */}
           <nav
@@ -124,7 +129,7 @@ export default function Navigation({ activeTab, setActiveTab, openContactModal }
           </button>
 
         </div>
-      </header>
+      </motion.header>
 
       {/* Mobile Drawer Overlay */}
       <div

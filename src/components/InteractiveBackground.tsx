@@ -246,7 +246,9 @@ export default function InteractiveBackground() {
             // Quantum wave function representation
             if (p.pulsePhase !== undefined && p.pulseSpeed !== undefined) {
               p.pulsePhase += p.pulseSpeed;
-              const quantumRadius = p.size + Math.sin(p.pulsePhase) * 6;
+              // Canvas rejects negative radii when the wave reaches its trough.
+              // Clamp the visual radius so the ambient animation never drops a frame.
+              const quantumRadius = Math.max(0.1, p.size + Math.sin(p.pulsePhase) * 6);
               const opacity = 0.15 + Math.sin(p.pulsePhase) * 0.1;
 
               // Main center

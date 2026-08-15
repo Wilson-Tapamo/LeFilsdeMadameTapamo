@@ -27,7 +27,7 @@ export default function Services() {
       <div className="max-w-6xl w-full mx-auto relative z-10">
         
         {/* SECTION CE QUE JE CONSTRUIS Header */}
-        <div className="mb-16">
+        <motion.div initial={{ opacity: 0, y: 42, filter: 'blur(12px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: .9, ease: [0.16, 1, 0.3, 1] }} className="mb-16">
           <p className="text-[10px] font-mono tracking-widest text-cyan-400 uppercase mb-2">
             — OFFRE D'INGÉNIERIE DE PRÉCISION
           </p>
@@ -37,17 +37,17 @@ export default function Services() {
           <p className="text-gray-400 text-sm md:text-base max-w-xl">
             Du noyau d'algorithmes à la transition d'écrans complexe, j'œuvre à tous les étages opérationnels pour matérialiser vos produits d’envergure.
           </p>
-        </div>
+        </motion.div>
 
         {/* Dynamic Card Grid (Ce que je construis) */}
         <div id="services-cards-grid" className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-32">
-          {servicesData.map((service) => (
+          {servicesData.map((service, serviceIndex) => (
             <motion.div
               key={service.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              initial={{ opacity: 0, y: 55, rotateX: 10, scale: .96, filter: 'blur(12px)' }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: 'blur(0px)' }}
+              viewport={{ once: true, margin: '-70px' }}
+              transition={{ duration: 0.85, delay: (serviceIndex % 2) * .1, ease: [0.16, 1, 0.3, 1] }}
               onMouseEnter={() => setHoveredCard(service.id)}
               onMouseLeave={() => setHoveredCard(null)}
               className="relative p-6 md:p-8 rounded-3xl bg-zinc-950/40 border border-white/8 backdrop-blur-md overflow-hidden group cursor-crosshair"
@@ -100,7 +100,7 @@ export default function Services() {
         </div>
 
         {/* SECTION PROCESSUS Header */}
-        <div className="mb-14">
+        <motion.div initial={{ opacity: 0, x: -35, filter: 'blur(10px)' }} whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: .9, ease: [0.16, 1, 0.3, 1] }} className="mb-14">
           <p className="text-[10px] font-mono tracking-widest text-purple-400 uppercase mb-2">
             — PROTOCOLE DE PERFORMANCE CLIENT
           </p>
@@ -110,16 +110,20 @@ export default function Services() {
           <p className="text-gray-400 text-sm md:text-base max-w-xl">
             Un découpage méthodologique inspiré de la rigueur scientifique pour amener vos ambitions à la production sans frictions.
           </p>
-        </div>
+        </motion.div>
 
         {/* Interactive Timeline layout */}
         <div id="process-timeline-layout" className="flex flex-col lg:flex-row gap-8 items-start">
           
           {/* Phase sidebar switches */}
           <div className="w-full lg:w-1/3 flex flex-row lg:flex-col gap-3 overflow-x-auto lg:overflow-x-visible pb-4 lg:pb-0 scrollbar-none">
-            {processPhases.map((phase) => (
-              <button
+            {processPhases.map((phase, phaseIndex) => (
+              <motion.button
                 key={phase.phase}
+                initial={{ opacity: 0, x: -28 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: .6, delay: phaseIndex * .055, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => setActivePhase(phase.phase)}
                 className={`flex-none lg:flex-initial text-left px-5 py-4 rounded-2xl border transition-all duration-300 cursor-pointer flex items-center justify-between gap-4 ${
                   activePhase === phase.phase
@@ -140,7 +144,7 @@ export default function Services() {
                 <Icons.ChevronRight className={`hidden lg:block w-4 h-4 transition-transform duration-300 ${
                   activePhase === phase.phase ? 'translate-x-1 text-purple-400' : 'text-gray-600'
                 }`} />
-              </button>
+              </motion.button>
             ))}
           </div>
 
@@ -181,16 +185,16 @@ export default function Services() {
                       {phase.description}
                     </p>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <motion.div initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: .08, delayChildren: .12 } } }} className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {phase.details.map((detail, dIdx) => (
-                        <div key={dIdx} className="bg-black/30 md:bg-white/2 border border-white/4 p-4 rounded-2xl flex flex-col justify-between hover:border-purple-400/20 hover:bg-white/4 transition-colors">
+                        <motion.div variants={{ hidden: { opacity: 0, y: 18, scale: .96 }, visible: { opacity: 1, y: 0, scale: 1, transition: { duration: .5, ease: [0.16, 1, 0.3, 1] } } }} key={dIdx} className="bg-black/30 md:bg-white/2 border border-white/4 p-4 rounded-2xl flex flex-col justify-between hover:border-purple-400/20 hover:bg-white/4 transition-colors">
                           <span className="text-[10px] font-mono text-gray-500 mb-3">CONTRÔLE 0{dIdx + 1}</span>
                           <span className="text-gray-200 text-xs font-medium leading-relaxed">
                             {detail}
                           </span>
-                        </div>
+                        </motion.div>
                       ))}
-                    </div>
+                    </motion.div>
 
                     {/* Progress tracking display along footer */}
                     <div className="mt-8 flex justify-between items-center bg-black/45 px-5 py-3 border border-white/5 rounded-full text-[9px] font-mono">
