@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { timelineEvents, passionsData } from '../data';
 import { ArrowDownRight, Atom, Binary, Brain, Code2, Gamepad2, Orbit, Sparkles, X } from 'lucide-react';
 import profileImg from '../../assets/wilson-portrait.webp';
+import CareerStory from './CareerStory';
 
 const passionIcons = [Binary, Atom, Orbit, Gamepad2, Sparkles];
 
@@ -49,10 +50,7 @@ export default function AboutPage() {
           <div className="passion-grid">{passionsData.map((passion, index) => { const Icon = passionIcons[index % passionIcons.length]; return <motion.button key={passion.id} whileHover={{ y: -8 }} onClick={() => setActivePassion(passion.id)} className="passion-tile"><span className="passion-symbol">{passion.symbol}</span><Icon className="h-5 w-5 text-cyan-300"/><strong>{passion.title}</strong><p>{passion.quote}</p><span className="passion-open">Explorer <ArrowDownRight className="h-3 w-3" /></span></motion.button>; })}</div>
         </section>
 
-        <section>
-          <div className="mb-14"><p className="section-kicker">Trajectoire</p><h2 className="text-4xl font-black tracking-[-.04em] text-white md:text-6xl">Neuf ans d’apprentissage<br/><span className="text-white/35">et de livraisons.</span></h2></div>
-          <div className="career-line">{timelineEvents.map((event, index) => <motion.article key={`${event.year}-${index}`} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: .6 }} className="career-event"><div className="career-node" /><span className="career-year">{event.year}</span><div><h3>{event.title}</h3><strong>{event.subtitle}</strong><p>{event.description}</p>{event.details && <div className="career-details">{event.details.map(detail => <span key={detail}>{detail}</span>)}</div>}</div></motion.article>)}</div>
-        </section>
+        <CareerStory events={timelineEvents} />
       </div>
 
       <AnimatePresence>{selected && <motion.div className="passion-modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setActivePassion(null)}><motion.div initial={{ scale: .92, y: 30 }} animate={{ scale: 1, y: 0 }} exit={{ scale: .95, opacity: 0 }} className="passion-modal" onClick={e => e.stopPropagation()}><button onClick={() => setActivePassion(null)} aria-label="Fermer"><X className="h-4 w-4"/></button><span className="passion-modal-symbol">{selected.symbol}</span><p className="section-kicker">Passion / Influence</p><h3>{selected.title}</h3><blockquote>{selected.quote}</blockquote><p>{selected.details}</p></motion.div></motion.div>}</AnimatePresence>

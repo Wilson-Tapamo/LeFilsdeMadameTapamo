@@ -68,10 +68,10 @@ export default function App() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 26, filter: 'blur(12px)', clipPath: 'inset(0 0 5% 0)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)', clipPath: 'inset(0 0 0% 0)' }}
+            exit={{ opacity: 0, y: -18, filter: 'blur(8px)' }}
+            transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
           >
             {activeTab === 'accueil' && (
               <>

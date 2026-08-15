@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, type Variants } from 'motion/react';
 import { Activity, ArrowUpRight, BarChart3, Check, MapPin, MessageCircle, ScanLine, ShieldCheck } from 'lucide-react';
 
 const products = [
@@ -25,6 +25,13 @@ const products = [
     result: 'Carnet analysé en 3 sec',
   },
 ] as const;
+
+const revealEase = [0.16, 1, 0.3, 1] as const;
+const showcaseSequence: Variants = { hidden: {}, visible: { transition: { staggerChildren: .12 } } };
+const showcaseRise: Variants = {
+  hidden: { opacity: 0, y: 42, filter: 'blur(12px)' },
+  visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: .9, ease: revealEase } },
+};
 
 function DashboardScreen({ accent }: { accent: string }) {
   return (
@@ -80,35 +87,35 @@ export default function DeviceShowcase() {
   return (
     <section className="relative overflow-hidden border-y border-white/6 px-4 py-28">
       <div className="device-showcase-glow" style={{ '--device-accent': current.color } as React.CSSProperties} />
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <motion.div className="relative z-10 mx-auto max-w-6xl" variants={showcaseSequence} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-90px' }}>
         <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div>
+          <motion.div variants={showcaseRise}>
             <p className="section-kicker">Du besoin au produit vivant</p>
             <h2 className="max-w-3xl text-4xl font-black leading-[.95] tracking-[-.05em] text-white sm:text-5xl md:text-7xl">Vos idées, dans les mains de vos clients.</h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-white/55">Je transforme des opérations complexes en expériences simples, rapides et désirables — sur mobile, tablette et ordinateur.</p>
+          </motion.div>
+          <motion.p variants={showcaseRise} className="max-w-sm text-sm leading-relaxed text-white/55">Je transforme des opérations complexes en expériences simples, rapides et désirables — sur mobile, tablette et ordinateur.</motion.p>
         </div>
 
-        <div className="device-stage">
-          <div className="device-laptop">
+        <motion.div variants={{ hidden: { opacity: 0, scale: .82, rotateX: 18, y: 70, filter: 'blur(18px)' }, visible: { opacity: 1, scale: 1, rotateX: 0, y: 0, filter: 'blur(0px)', transition: { duration: 1.15, ease: revealEase } } }} className="device-stage">
+          <motion.div className="device-laptop" initial={{ opacity: 0, y: 55, scale: .9 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: .18, ease: revealEase }}>
             <div className="device-camera" />
             <AnimatePresence mode="wait"><motion.div key={active} initial={{ opacity: 0, scale: .98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .35 }} className="h-full">{active === 'crce' ? <MapScreen /> : active === 'vacci' ? <HealthScreen /> : <DashboardScreen accent={current.color} />}</motion.div></AnimatePresence>
-          </div>
-          <div className="device-laptop-base" />
-          <motion.div className="device-tablet" animate={{ y: [0, -7, 0] }} transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}><MapScreen /></motion.div>
-          <motion.div className="device-phone" animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut' }}><span className="device-phone-island" /><HealthScreen /></motion.div>
-          <motion.div className="device-message" animate={{ x: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 3.5 }}><MessageCircle className="h-4 w-4 text-violet-300" /><div><strong>Agent IA</strong><span>Vente enregistrée ✓</span></div></motion.div>
-        </div>
+          </motion.div>
+          <motion.div className="device-laptop-base" initial={{ opacity: 0, scaleX: .35 }} whileInView={{ opacity: 1, scaleX: 1 }} viewport={{ once: true }} transition={{ duration: .9, delay: .45, ease: revealEase }} />
+          <motion.div className="device-tablet" initial={{ opacity: 0, x: -80, y: 45, rotate: -14 }} whileInView={{ opacity: 1, x: 0, y: 0, rotate: -5 }} viewport={{ once: true }} transition={{ duration: .9, delay: .52, ease: revealEase }}><motion.div className="h-full" animate={{ y: [0, -7, 0] }} transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}><MapScreen /></motion.div></motion.div>
+          <motion.div className="device-phone" initial={{ opacity: 0, x: 70, y: 55, rotate: 13 }} whileInView={{ opacity: 1, x: 0, y: 0, rotate: 4 }} viewport={{ once: true }} transition={{ duration: .9, delay: .62, ease: revealEase }}><motion.div className="h-full" animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut' }}><span className="device-phone-island" /><HealthScreen /></motion.div></motion.div>
+          <motion.div className="device-message" initial={{ opacity: 0, x: 25, scale: .8 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true }} transition={{ duration: .65, delay: .88, ease: revealEase }}><MessageCircle className="h-4 w-4 text-violet-300" /><div><strong>Agent IA</strong><span>Vente enregistrée ✓</span></div></motion.div>
+        </motion.div>
 
-        <div className="mt-14 grid gap-3 md:grid-cols-3">
+        <motion.div variants={{ hidden: {}, visible: { transition: { staggerChildren: .08 } } }} className="mt-14 grid gap-3 md:grid-cols-3">
           {products.map((product) => (
-            <button key={product.id} onClick={() => setActive(product.id)} className={`product-switch ${active === product.id ? 'is-active' : ''}`} style={{ '--product-color': product.color } as React.CSSProperties}>
+            <motion.button variants={{ hidden: { opacity: 0, y: 28, scale: .96 }, visible: { opacity: 1, y: 0, scale: 1, transition: { duration: .65, ease: revealEase } } }} key={product.id} onClick={() => setActive(product.id)} className={`product-switch ${active === product.id ? 'is-active' : ''}`} style={{ '--product-color': product.color } as React.CSSProperties}>
               <span className="product-index">0{products.indexOf(product) + 1}</span><span className="text-left"><strong>{product.name}</strong><small>{product.label}</small></span><span className="ml-auto hidden items-center gap-1 text-[10px] font-bold md:flex">{product.result}<ArrowUpRight className="h-3 w-3" /></span>
-            </button>
+            </motion.button>
           ))}
-        </div>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[10px] font-mono uppercase tracking-[.18em] text-white/35"><span className="flex items-center gap-2"><Activity className="h-3 w-3 text-emerald-300" /> Performant</span><span className="flex items-center gap-2"><ShieldCheck className="h-3 w-3 text-cyan-300" /> Sécurisé</span><span className="flex items-center gap-2"><MapPin className="h-3 w-3 text-violet-300" /> Pensé au Cameroun, prêt pour le monde</span></div>
-      </div>
+        </motion.div>
+        <motion.div variants={showcaseRise} className="mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[10px] font-mono uppercase tracking-[.18em] text-white/35"><span className="flex items-center gap-2"><Activity className="h-3 w-3 text-emerald-300" /> Performant</span><span className="flex items-center gap-2"><ShieldCheck className="h-3 w-3 text-cyan-300" /> Sécurisé</span><span className="flex items-center gap-2"><MapPin className="h-3 w-3 text-violet-300" /> Pensé au Cameroun, prêt pour le monde</span></motion.div>
+      </motion.div>
     </section>
   );
 }
